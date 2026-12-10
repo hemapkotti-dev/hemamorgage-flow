@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: loan-ingestion-service
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 20MB
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+
+app:
+  security:
+    # At least 32 characters (256-bit) for HMAC-SHA256
+    jwt-secret: ${JWT_SECRET:HemaMorgageFlowLocalDevSecretKey2026MustBe32CharsMin!}
+    jwt-expiration-ms: 3600000
+  s3:
+    bucket: ${S3_BUCKET:hemamorgage-loan-documents}
+    region: ${AWS_REGION:us-east-1}
+    # Set to http://localhost:9000 for MinIO; leave blank for real AWS S3
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    access-key: ${AWS_ACCESS_KEY_ID:admin}
+    secret-key: ${AWS_SECRET_ACCESS_KEY:password123}
+  kafka:
+    topic-loan-submitted: loan.applications.submitted
